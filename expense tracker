@@ -1,0 +1,82 @@
+# =====================================
+# PROJECT 2 : EXPENSE TRACKER
+# Developed for DecodeLabs Internship
+# Purpose:
+# Store user expenses, display them,
+# and calculate total spending.
+# =====================================
+
+# Create an empty list to store expenses
+expenses = []
+
+# Variable to keep track of total amount spent
+total_spent = 0
+
+print("===================================")
+print("      WELCOME TO EXPENSE TRACKER")
+print("===================================")
+
+# Run the program continuously until user exits
+while True:
+
+    # Display menu options
+    print("\nChoose an option:")
+    print("1. Add Expense")
+    print("2. View All Expenses")
+    print("3. View Total Amount Spent")
+    print("4. Exit Program")
+
+    # Take user choice
+    choice = input("Enter your choice (1-4): ")
+
+    # OPTION 1 → Add Expense
+    if choice == "1":
+
+        try:
+            # Take expense input from user
+            amount = float(input("Enter expense amount: ₹"))
+
+            # Check if entered amount is valid
+            if amount <= 0:
+                print("Expense amount must be greater than 0!")
+
+            else:
+                # Add amount to expense list
+                expenses.append(amount)
+
+                # Update total spent
+                total_spent = total_spent + amount
+
+                print(f"₹{amount} added successfully!")
+
+        except ValueError:
+            print("Invalid input! Please enter numbers only.")
+
+    # OPTION 2 → View all expenses
+    elif choice == "2":
+
+        if len(expenses) == 0:
+            print("\nNo expenses recorded yet.")
+
+        else:
+            print("\n====== EXPENSE HISTORY ======")
+
+            for index, expense in enumerate(expenses, start=1):
+                print(f"{index}. ₹{expense}")
+
+    # OPTION 3 → View total expenses
+    elif choice == "3":
+
+        print("\n====== TOTAL SPENDING ======")
+        print(f"Total Amount Spent = ₹{total_spent}")
+
+    # OPTION 4 → Exit program
+    elif choice == "4":
+
+        print("\nThank you for using Expense Tracker.")
+        print("Program Closed Successfully!")
+        break
+
+    # Invalid input case
+    else:
+        print("Invalid choice! Please enter between 1-4.")
